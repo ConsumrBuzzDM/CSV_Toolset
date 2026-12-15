@@ -1,10 +1,10 @@
-black==23.12.1
-isort==5.13.2
-mypy==1.8.0
-pylint==3.0.3
-pytest==7.4.4
-pytest-cov==4.1.0
-flake8==7.0.0
+black==26.5.1
+isort==9.0.1
+mypy==2.3.1
+pylint==4.0.8
+pytest==9.1.1
+pytest-cov==7.1.0
+flake8==7.3.0
 pre-commit==4.6.2
 types-setuptools==84.0.0.20260812
 types-requests==2.33.0.20260906 
