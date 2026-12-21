@@ -55,7 +55,7 @@ jobs:
           pip-licenses --format=json --with-authors --with-urls --with-description > license-report.json
 
       - name: Process dependency data
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -146,7 +146,7 @@ jobs:
 
       - name: Create dependency report issue
         if: github.event_name == 'schedule'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
