@@ -3,6 +3,7 @@ from tkinter import filedialog
 import csv
 import os
 
+
 def reformat_csv(input_filename, output_filename):
     """
     Reformats a CSV file with potential non-plain-text characters,
@@ -13,8 +14,10 @@ def reformat_csv(input_filename, output_filename):
       output_filename: The path to the output CSV file.
     """
 
-    with open(input_filename, 'r', encoding='utf-8', errors='replace') as infile, \
-         open(output_filename, 'w', encoding='utf-8', newline='') as outfile:
+    with (
+        open(input_filename, "r", encoding="utf-8", errors="replace") as infile,
+        open(output_filename, "w", encoding="utf-8", newline="") as outfile,
+    ):
 
         reader = csv.reader(infile)
         writer = csv.writer(outfile)
@@ -23,13 +26,16 @@ def reformat_csv(input_filename, output_filename):
             cleaned_row = []
             for field in row:
                 # Try different cleaning strategies
-                cleaned_field = field.encode('ascii', errors='ignore').decode('ascii')
+                cleaned_field = field.encode("ascii", errors="ignore").decode("ascii")
                 if not cleaned_field:  # If the field is empty after ASCII conversion
-                    cleaned_field = field.replace('\x00', '')  # Remove null characters
-                    cleaned_field = ''.join(c for c in cleaned_field if c.isprintable())  # Remove non-printable chars
+                    cleaned_field = field.replace("\x00", "")  # Remove null characters
+                    cleaned_field = "".join(
+                        c for c in cleaned_field if c.isprintable()
+                    )  # Remove non-printable chars
 
                 cleaned_row.append(cleaned_field)
             writer.writerow(cleaned_row)
+
 
 def browse_file():
     """Opens a file dialog for the user to select a CSV file."""
@@ -37,11 +43,12 @@ def browse_file():
     filename = filedialog.askopenfilename(
         initialdir="/",
         title="Select a CSV file",
-        filetypes=(("CSV files", "*.csv"), ("all files", "*.*"))
+        filetypes=(("CSV files", "*.csv"), ("all files", "*.*")),
     )
     if filename:
         input_entry.delete(0, tk.END)
         input_entry.insert(0, filename)
+
 
 def process_file():
     """Processes the selected file and saves the reformatted data."""
@@ -52,6 +59,7 @@ def process_file():
     output_filename = f"{base}_adapt{ext}"
     reformat_csv(input_filename, output_filename)
     result_label.config(text=f"Reformatted data saved to {output_filename}")
+
 
 # Create the main window
 window = tk.Tk()

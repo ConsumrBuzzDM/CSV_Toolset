@@ -13,17 +13,17 @@ from .profiler_processor import ProfilerProcessor
 from .column_processor import ColumnProcessor
 
 __all__ = [
-    'InspectorProcessor',
-    'SweeperProcessor',
-    'PhoneProcessor',
-    'SampleProcessor',
-    'ReverserProcessor',
-    'AppenderProcessor',
-    'MergerProcessor',
-    'SplitterProcessor',
-    'TransformerProcessor',
-    'FilterProcessor',
-    'ValidatorProcessor',
-    'ProfilerProcessor',
-    'ColumnProcessor'
-] 
+    "InspectorProcessor",
+    "SweeperProcessor",
+    "PhoneProcessor",
+    "SampleProcessor",
+    "ReverserProcessor",
+    "AppenderProcessor",
+    "MergerProcessor",
+    "SplitterProcessor",
+    "TransformerProcessor",
+    "FilterProcessor",
+    "ValidatorProcessor",
+    "ProfilerProcessor",
+    "ColumnProcessor",
+]

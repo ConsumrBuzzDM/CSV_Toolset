@@ -3,116 +3,112 @@ from tkinter import ttk, messagebox
 from .base_tool import BaseToolFrame
 from .processors.sweeper_processor import SweeperProcessor
 
+
 class ColumnSweeperFrame(BaseToolFrame):
     def __init__(self, master):
         super().__init__(master)
         self.processor = SweeperProcessor()
         self.create_tool_specific_widgets()
         self.columns = []
-        
+
     def get_tool_name(self):
         return "Column Sweeper"
-        
+
     def create_tool_specific_widgets(self):
         # Column selection area
         self.column_frame = ttk.LabelFrame(self, text="Column Selection")
         self.column_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
-        
+
         # Create listbox for column selection
         self.column_listbox = tk.Listbox(
-            self.column_frame,
-            selectmode=tk.MULTIPLE,
-            exportselection=False
+            self.column_frame, selectmode=tk.MULTIPLE, exportselection=False
         )
-        self.column_listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5)
-        
+        self.column_listbox.pack(
+            side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5
+        )
+
         # Add scrollbar
         scrollbar = ttk.Scrollbar(
-            self.column_frame,
-            orient=tk.VERTICAL,
-            command=self.column_listbox.yview
+            self.column_frame, orient=tk.VERTICAL, command=self.column_listbox.yview
         )
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.column_listbox.config(yscrollcommand=scrollbar.set)
-        
+
         # Options frame
         self.options_frame = ttk.LabelFrame(self, text="Options")
         self.options_frame.pack(fill=tk.X, padx=10, pady=5)
-        
+
         # Add option for handling empty values
         self.empty_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(
             self.options_frame,
             text="Remove rows with empty strings",
-            variable=self.empty_var
+            variable=self.empty_var,
         ).pack(padx=5, pady=5)
-        
+
         # Add process button
         self.process_btn = ttk.Button(
-            self,
-            text="Remove Rows",
-            command=self.process_file,
-            state=tk.DISABLED
+            self, text="Remove Rows", command=self.process_file, state=tk.DISABLED
         )
         self.process_btn.pack(pady=10)
-        
+
         # Bind file selection to column update
-        self.file_path_var.trace_add('write', self.update_columns)
-        
+        self.file_path_var.trace_add("write", self.update_columns)
+
     def update_columns(self, *args):
         """Updates the column listbox when a file is selected"""
         if self.input_file:
             try:
                 self.update_progress(0, "Reading columns...")
-                
+
                 # Get columns from processor
                 columns = self.processor.get_columns(self.input_file)
-                
+
                 # Update listbox
                 self.column_listbox.delete(0, tk.END)
                 for col in columns:
                     self.column_listbox.insert(tk.END, col)
-                
+
                 self.process_btn.config(state=tk.NORMAL)
                 self.status_var.set("Select columns and click 'Remove Rows'")
-                
+
             except Exception as e:
                 self.show_error(f"Failed to read columns: {str(e)}")
                 self.process_btn.config(state=tk.DISABLED)
-        
+
     def process_file(self):
         """Removes rows with missing data in selected columns"""
         selected_indices = self.column_listbox.curselection()
         if not selected_indices:
             messagebox.showwarning("Warning", "Please select at least one column")
             return
-            
+
         selected_columns = [self.column_listbox.get(i) for i in selected_indices]
-        
+
         try:
             # Process file with progress updates
             df_clean, stats = self.processor.process_file(
                 self.input_file,
                 selected_columns,
                 treat_empty_as_null=self.empty_var.get(),
-                progress_callback=self.update_progress
+                progress_callback=self.update_progress,
             )
-            
+
             self.update_progress(80, "Saving results...")
-            
+
             # Generate output filename
             output_file = self.file_manager.generate_output_path(
-                self.input_file,
-                f"swept_{len(selected_columns)}cols"
+                self.input_file, f"swept_{len(selected_columns)}cols"
             )
-            
+
             # Save the cleaned data
             df_clean.to_csv(output_file, index=False)
-            
-            self.update_progress(100, 
+
+            self.update_progress(
+                100,
                 f"Complete! Removed {stats['rows_removed']:,} rows. "
-                f"Saved to: {output_file}"
+                f"Saved to: {output_file}",
             )
-            
+
         except Exception as e:
-            self.show_error(str(e)) 
+            self.show_error(str(e))

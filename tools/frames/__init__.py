@@ -14,18 +14,18 @@ from .column_manager_frame import ColumnManagerFrame
 from .reformatter_frame import ReformatterFrame
 
 __all__ = [
-    'InspectorFrame',
-    'SweeperFrame',
-    'PhoneFrame',
-    'SampleFrame',
-    'ReverserFrame',
-    'AppenderFrame',
-    'MergerFrame',
-    'SplitterFrame',
-    'TransformerFrame',
-    'FilterFrame',
-    'ValidatorFrame',
-    'ProfilerFrame',
-    'ColumnManagerFrame',
-    'ReformatterFrame'
-] 
+    "InspectorFrame",
+    "SweeperFrame",
+    "PhoneFrame",
+    "SampleFrame",
+    "ReverserFrame",
+    "AppenderFrame",
+    "MergerFrame",
+    "SplitterFrame",
+    "TransformerFrame",
+    "FilterFrame",
+    "ValidatorFrame",
+    "ProfilerFrame",
+    "ColumnManagerFrame",
+    "ReformatterFrame",
+]

@@ -6,6 +6,7 @@ import tkinter as tk
 from tkinter import filedialog
 import time
 
+
 def csv_stats(filename):
     """
     Gathers and prints statistics about a CSV file, including advanced stats,
@@ -19,13 +20,13 @@ def csv_stats(filename):
         file_size = os.path.getsize(filename)
 
         # Encoding detection
-        with open(filename, 'rb') as f:
+        with open(filename, "rb") as f:
             rawdata = f.read()
             result = chardet.detect(rawdata)
-            encoding = result['encoding']
+            encoding = result["encoding"]
 
         # Column names, number of rows, data types, unique values, null counts
-        with open(filename, 'r', encoding=encoding) as f:
+        with open(filename, "r", encoding=encoding) as f:
             reader = csv.reader(f)
             column_names = next(reader)  # Get the first row as column names
 
@@ -52,7 +53,7 @@ def csv_stats(filename):
 
                     # Unique values and null count
                     unique_values[column_names[i]].add(value)
-                    if value == '' or value is None:
+                    if value == "" or value is None:
                         null_counts[column_names[i]] += 1
 
                 # Progress update
@@ -94,12 +95,13 @@ def browse_file():
 
     file_path = filedialog.askopenfilename(
         defaultextension=".csv",
-        filetypes=[("CSV files", "*.csv"), ("All files", "*.*")]
+        filetypes=[("CSV files", "*.csv"), ("All files", "*.*")],
     )
     if file_path:
         csv_stats(file_path)
     else:
         print("No file selected.")
+
 
 if __name__ == "__main__":
     browse_file()

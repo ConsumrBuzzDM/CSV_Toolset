@@ -49,9 +49,10 @@ def process_csv_data():
         encodings_to_try = ["utf-8", "latin-1", "cp1252"]
         for encoding in encodings_to_try:
             try:
-                with open(file_path, "r", newline="", encoding=encoding) as infile, open(
-                    new_filename, "w", newline="", encoding=encoding
-                ) as outfile:
+                with (
+                    open(file_path, "r", newline="", encoding=encoding) as infile,
+                    open(new_filename, "w", newline="", encoding=encoding) as outfile,
+                ):
                     reader = csv.DictReader(infile)
                     writer = csv.DictWriter(outfile, fieldnames=reader.fieldnames)
                     writer.writeheader()
