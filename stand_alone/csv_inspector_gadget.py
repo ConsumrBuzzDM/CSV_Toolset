@@ -1,15 +1,17 @@
 import csv
 import os
-import chardet
-from collections import defaultdict, Counter
-import tkinter as tk
-from tkinter import filedialog
 import time
+import tkinter as tk
+from collections import Counter, defaultdict
+from tkinter import filedialog
+
+import chardet
 import pandas as pd
+
 
 def csv_stats(filename):
     """
-    Gathers and prints comprehensive statistics about a CSV file, including 
+    Gathers and prints comprehensive statistics about a CSV file, including
     advanced stats, with progress updates.
 
     Args:
@@ -20,13 +22,13 @@ def csv_stats(filename):
         file_size = os.path.getsize(filename)
 
         # Encoding detection
-        with open(filename, 'rb') as f:
+        with open(filename, "rb") as f:
             rawdata = f.read()
             result = chardet.detect(rawdata)
-            encoding = result['encoding']
+            encoding = result["encoding"]
 
         # ---  Data Analysis ---
-        with open(filename, 'r', encoding=encoding) as f:
+        with open(filename, "r", encoding=encoding) as f:
             reader = csv.reader(f)
             column_names = next(reader)
 
@@ -46,20 +48,20 @@ def csv_stats(filename):
                     try:
                         int(value)
                         data_types[column_names[i]].add(int)
-                        numeric_stats[column_names[i]].setdefault('sum', 0)
-                        numeric_stats[column_names[i]]['sum'] += int(value)
+                        numeric_stats[column_names[i]].setdefault("sum", 0)
+                        numeric_stats[column_names[i]]["sum"] += int(value)
                     except ValueError:
                         try:
                             float(value)
                             data_types[column_names[i]].add(float)
-                            numeric_stats[column_names[i]].setdefault('sum', 0.0)
-                            numeric_stats[column_names[i]]['sum'] += float(value)
+                            numeric_stats[column_names[i]].setdefault("sum", 0.0)
+                            numeric_stats[column_names[i]]["sum"] += float(value)
                         except ValueError:
                             data_types[column_names[i]].add(str)
 
                     # Unique values, null count, and value counts
                     unique_values[column_names[i]].add(value)
-                    if value == '' or value is None:
+                    if value == "" or value is None:
                         null_counts[column_names[i]] += 1
                     value_counts[column_names[i]][value] += 1
 
@@ -99,7 +101,7 @@ def csv_stats(filename):
 
         print("\nNumeric column statistics:")
         for col, stats in numeric_stats.items():
-            stats['mean'] = stats['sum'] / num_rows
+            stats["mean"] = stats["sum"] / num_rows
             print(f"  {col}: {stats}")
 
         # --- Pandas Analysis (for additional insights) ---
@@ -126,12 +128,13 @@ def browse_file():
 
     file_path = filedialog.askopenfilename(
         defaultextension=".csv",
-        filetypes=[("CSV files", "*.csv"), ("All files", "*.*")]
+        filetypes=[("CSV files", "*.csv"), ("All files", "*.*")],
     )
     if file_path:
         csv_stats(file_path)
     else:
         print("No file selected.")
+
 
 if __name__ == "__main__":
     browse_file()

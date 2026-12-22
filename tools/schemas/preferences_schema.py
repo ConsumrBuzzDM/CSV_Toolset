@@ -1,5 +1,6 @@
 """JSON schema for preferences validation."""
-from typing import Dict, Any
+
+from typing import Any, Dict
 
 PREFERENCES_SCHEMA = {
     "type": "object",
@@ -8,18 +9,18 @@ PREFERENCES_SCHEMA = {
         "version": {
             "type": "string",
             "pattern": r"^\d+\.\d+$",
-            "description": "Preferences format version"
+            "description": "Preferences format version",
         },
         "preferences": {
             "type": "object",
             "patternProperties": {
                 "^[A-Za-z ]+$": {
                     "type": "boolean",
-                    "description": "Tool visibility state"
+                    "description": "Tool visibility state",
                 }
             },
             "additionalProperties": False,
-            "description": "Tool visibility preferences"
+            "description": "Tool visibility preferences",
         },
         "categories": {
             "type": "object",
@@ -31,12 +32,12 @@ PREFERENCES_SCHEMA = {
                         "desc": {
                             "type": "string",
                             "minLength": 1,
-                            "description": "Category description"
+                            "description": "Category description",
                         },
                         "icon": {
                             "type": "string",
                             "pattern": r"^[\u2600-\u26FF\u2700-\u27BF\u1F300-\u1F9FF]$",
-                            "description": "Category emoji icon"
+                            "description": "Category emoji icon",
                         },
                         "tools": {
                             "type": "object",
@@ -44,25 +45,25 @@ PREFERENCES_SCHEMA = {
                                 "^[A-Za-z ]+$": {
                                     "type": "string",
                                     "minLength": 1,
-                                    "description": "Tool description"
+                                    "description": "Tool description",
                                 }
                             },
                             "additionalProperties": False,
-                            "description": "Tools in this category"
-                        }
+                            "description": "Tools in this category",
+                        },
                     },
                     "additionalProperties": False,
-                    "description": "Category configuration"
+                    "description": "Category configuration",
                 }
             },
             "additionalProperties": False,
-            "description": "Tool categories"
+            "description": "Tool categories",
         },
         "timestamp": {
             "type": "string",
             "pattern": r"^\d{8}_\d{6}$",
-            "description": "Last modification timestamp (YYYYMMDD_HHMMSS)"
-        }
+            "description": "Last modification timestamp (YYYYMMDD_HHMMSS)",
+        },
     },
-    "additionalProperties": False
-} 
+    "additionalProperties": False,
+}

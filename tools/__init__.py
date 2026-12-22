@@ -1,6 +1,3 @@
-from . import base
-from . import frames
-from . import processors
-from . import utils
+from . import base, frames, processors, utils
 
-__all__ = ['base', 'frames', 'processors', 'utils'] 
+__all__ = ["base", "frames", "processors", "utils"]

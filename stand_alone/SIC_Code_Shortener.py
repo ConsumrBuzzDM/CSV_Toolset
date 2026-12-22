@@ -1,7 +1,9 @@
+import csv
 import tkinter as tk
 from tkinter import filedialog
-import csv
+
 import chardet
+
 
 def shorten_data(input_file, output_file, column_index, encoding):
     """
@@ -14,8 +16,10 @@ def shorten_data(input_file, output_file, column_index, encoding):
         encoding (str): Encoding of the CSV file.
     """
 
-    with open(input_file, 'r', newline='', encoding=encoding) as infile, \
-         open(output_file, 'w', newline='', encoding=encoding) as outfile:
+    with (
+        open(input_file, "r", newline="", encoding=encoding) as infile,
+        open(output_file, "w", newline="", encoding=encoding) as outfile,
+    ):
 
         reader = csv.reader(infile)
         writer = csv.writer(outfile)
@@ -30,8 +34,11 @@ def shorten_data(input_file, output_file, column_index, encoding):
                 # Shorten the data in the specified column
                 row[column_index] = row[column_index][:4]
             except IndexError:
-                print(f"Warning: Row '{row}' has fewer columns than expected. Skipping shortening.")
+                print(
+                    f"Warning: Row '{row}' has fewer columns than expected. Skipping shortening."
+                )
             writer.writerow(row)
+
 
 def detect_encoding(file_path):
     """
@@ -44,10 +51,11 @@ def detect_encoding(file_path):
         str: The detected encoding.
     """
 
-    with open(file_path, 'rb') as f:
+    with open(file_path, "rb") as f:
         rawdata = f.read()
     result = chardet.detect(rawdata)
-    return result['encoding']
+    return result["encoding"]
+
 
 def process_file():
     """
@@ -57,7 +65,9 @@ def process_file():
     # Open file dialog for user to select input file
     root = tk.Tk()
     root.withdraw()  # Hide the main window
-    input_file = filedialog.askopenfilename(title="Select CSV file", filetypes=[("CSV files", "*.csv")])
+    input_file = filedialog.askopenfilename(
+        title="Select CSV file", filetypes=[("CSV files", "*.csv")]
+    )
     if not input_file:
         return  # User canceled file selection
 
@@ -66,7 +76,7 @@ def process_file():
     print(f"Detected encoding: {encoding}")
 
     # Read column names from the CSV file
-    with open(input_file, 'r', newline='', encoding=encoding) as infile:
+    with open(input_file, "r", newline="", encoding=encoding) as infile:
         reader = csv.reader(infile)
         column_names = next(reader)
 
@@ -77,7 +87,9 @@ def process_file():
 
     while True:
         try:
-            column_choice = int(input("Enter the number of the column to shorten: ")) - 1
+            column_choice = (
+                int(input("Enter the number of the column to shorten: ")) - 1
+            )
             if 0 <= column_choice < len(column_names):
                 break
             else:
@@ -86,12 +98,13 @@ def process_file():
             print("Invalid input. Please enter a number.")
 
     # Construct output filename
-    output_file = input_file.rsplit('.', 1)[0] + "_short.csv"
+    output_file = input_file.rsplit(".", 1)[0] + "_short.csv"
 
     # Shorten the data in the selected column
     shorten_data(input_file, output_file, column_choice, encoding)
 
     print(f"Shortened data saved to: {output_file}")
+
 
 if __name__ == "__main__":
     process_file()

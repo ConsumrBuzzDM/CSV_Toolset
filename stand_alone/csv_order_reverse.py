@@ -2,6 +2,7 @@ import csv
 import tkinter as tk
 from tkinter import filedialog
 
+
 def reverse_csv_order():
     root = tk.Tk()
     root.withdraw()  # Hide the main window
@@ -9,7 +10,7 @@ def reverse_csv_order():
     # Ask the user to select the input CSV file
     input_file_path = filedialog.askopenfilename(
         title="Select Input CSV File",
-        filetypes=(("CSV files", "*.csv"), ("all files", "*.*"))
+        filetypes=(("CSV files", "*.csv"), ("all files", "*.*")),
     )
 
     if not input_file_path:
@@ -17,14 +18,14 @@ def reverse_csv_order():
         return
 
     # Generate the default output file name
-    default_output_file_name = input_file_path.rsplit('.', 1)[0] + "_Reverse_Order.csv"
+    default_output_file_name = input_file_path.rsplit(".", 1)[0] + "_Reverse_Order.csv"
 
     # Ask the user to select the output file location and name
     output_file_path = filedialog.asksaveasfilename(
         title="Select Output CSV File Location",
         defaultextension=".csv",
         initialfile=default_output_file_name,
-        filetypes=(("CSV files", "*.csv"), ("all files", "*.*"))
+        filetypes=(("CSV files", "*.csv"), ("all files", "*.*")),
     )
 
     if not output_file_path:
@@ -32,8 +33,10 @@ def reverse_csv_order():
         return
 
     try:
-        with open(input_file_path, 'r', newline='') as csvfile, \
-                open(output_file_path, 'w', newline='') as outfile:
+        with (
+            open(input_file_path, "r", newline="") as csvfile,
+            open(output_file_path, "w", newline="") as outfile,
+        ):
 
             reader = csv.reader(csvfile)
             writer = csv.writer(outfile)
@@ -60,6 +63,7 @@ def reverse_csv_order():
 
     except Exception as e:
         print(f"An error occurred: {e}")
+
 
 if __name__ == "__main__":
     reverse_csv_order()

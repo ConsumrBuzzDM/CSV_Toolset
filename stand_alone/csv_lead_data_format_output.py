@@ -1,9 +1,9 @@
-import tkinter as tk
-from tkinter import ttk
-import pandas as pd
-from tkinter import filedialog
-import chardet
 import re
+import tkinter as tk
+from tkinter import filedialog, ttk
+
+import chardet
+import pandas as pd
 
 # Initialize the main window
 window = tk.Tk()
@@ -11,11 +11,26 @@ window.title("Universal Lead Data Utility")
 
 # --- Predefined Output Columns ---
 output_columns = [
-    "Business Name", "CRM Industry", "CRM Lead Source", "CRM URL", "Date Sold",
-    "First Name", "Last Name", "GMB Review Count", "GMB Review Rating",
-    "GMB URL Short", "Is Claimed", "NAICS Code", "Phone Type", "SIC Code",
-    "SIC Description", "State", "Website URL", "Zip Code"
+    "Business Name",
+    "CRM Industry",
+    "CRM Lead Source",
+    "CRM URL",
+    "Date Sold",
+    "First Name",
+    "Last Name",
+    "GMB Review Count",
+    "GMB Review Rating",
+    "GMB URL Short",
+    "Is Claimed",
+    "NAICS Code",
+    "Phone Type",
+    "SIC Code",
+    "SIC Description",
+    "State",
+    "Website URL",
+    "Zip Code",
 ]
+
 
 # --- Data Validation Rules ---
 def validate_data(df, mapped_columns):
@@ -42,7 +57,9 @@ def validate_data(df, mapped_columns):
                 url_pattern = r"^(https?://|www\.)[^\s/$.?#].[^\s]*$"
                 invalid_rows = ~df[col_name].astype(str).str.match(url_pattern)
                 if invalid_rows.any():
-                    validation_messages.append(f"Invalid URL format found in '{map_to}'.")
+                    validation_messages.append(
+                        f"Invalid URL format found in '{map_to}'."
+                    )
 
             elif map_to == "Date Sold":
                 # Check for valid date format
@@ -59,7 +76,9 @@ def validate_data(df, mapped_columns):
 
             elif map_to == "GMB Review Count":
                 # Check for non-negative integer
-                invalid_rows = (df[col_name] < 0) | (df[col_name].notnull() & ~df[col_name].astype(str).str.isdigit())
+                invalid_rows = (df[col_name] < 0) | (
+                    df[col_name].notnull() & ~df[col_name].astype(str).str.isdigit()
+                )
                 if invalid_rows.any():
                     validation_messages.append(f"Invalid 'GMB Review Count' found.")
 
@@ -71,7 +90,9 @@ def validate_data(df, mapped_columns):
 
             elif map_to == "Is Claimed":
                 # Check for boolean (True/False)
-                invalid_rows = df[col_name].notnull() & (~df[col_name].isin([True, False]))
+                invalid_rows = df[col_name].notnull() & (
+                    ~df[col_name].isin([True, False])
+                )
                 if invalid_rows.any():
                     validation_messages.append(f"Invalid 'Is Claimed' value found.")
 
@@ -84,21 +105,22 @@ def validate_data(df, mapped_columns):
     # Return the list of validation messages
     return validation_messages
 
+
 # --- File Handling ---
 def import_csv():
     # Open a file dialog to select a CSV file
     filepath = filedialog.askopenfilename(
         defaultextension=".csv",
-        filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")]
+        filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")],
     )
     if not filepath:
         return
 
     try:
         # Detect file encoding
-        with open(filepath, 'rb') as f:
+        with open(filepath, "rb") as f:
             result = chardet.detect(f.read())
-        encoding = result['encoding']
+        encoding = result["encoding"]
 
         # Read the CSV file into a Pandas DataFrame
         df = pd.read_csv(filepath, encoding=encoding)
@@ -111,6 +133,7 @@ def import_csv():
 
     except Exception as e:
         file_info.set(f"Error importing file:\n{e}")
+
 
 # --- Column Matching ---
 def display_columns(df):
@@ -127,23 +150,30 @@ def display_columns(df):
         dropdown = ttk.Combobox(column_mapping_frame, values=options, state="readonly")
         dropdown.grid(row=i, column=1, padx=5, pady=5)
 
+
 # --- Data Export ---
 def export_csv(df, mapped_columns):
     # Open a file dialog to choose the export location and filename
     filepath = filedialog.asksaveasfilename(
         defaultextension=".csv",
-        filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")]
+        filetypes=[("CSV Files", "*.csv"), ("All Files", "*.*")],
     )
     if not filepath:
         return
 
     try:
         # Create a dictionary to store the mapped columns
-        selected_columns = {col: map_to for col, map_to in mapped_columns.items() if map_to}
+        selected_columns = {
+            col: map_to for col, map_to in mapped_columns.items() if map_to
+        }
 
         # Reorder columns according to output_columns
-        selected_columns = {k: v for k, v in selected_columns.items() if v in output_columns}
-        ordered_columns = [col for col in output_columns if col in selected_columns.values()]
+        selected_columns = {
+            k: v for k, v in selected_columns.items() if v in output_columns
+        }
+        ordered_columns = [
+            col for col in output_columns if col in selected_columns.values()
+        ]
 
         # Export selected and validated data to a new CSV file
         df_export = df[list(selected_columns.keys())].rename(columns=selected_columns)
@@ -161,6 +191,7 @@ def export_csv(df, mapped_columns):
 
     except Exception as e:
         file_info.set(f"Error exporting file:\n{e}")
+
 
 # --- GUI Elements ---
 # Import CSV button
@@ -182,6 +213,7 @@ column_mapping_frame.pack(pady=10)
 
 # --- Core Functionality ---
 
+
 def get_mapped_columns():
     """Retrieves the mapped columns from the dropdown menus."""
     mapped_columns = {}
@@ -189,6 +221,7 @@ def get_mapped_columns():
         dropdown = column_mapping_frame.grid_slaves(row=i, column=1)
         mapped_columns[dropdown.current()] = col
     return mapped_columns
+
 
 def validate_data_command():
     """Validates the data based on the current column mapping."""
@@ -205,13 +238,17 @@ def validate_data_command():
     else:
         file_info.set("Data validation successful!")
 
+
 def export_csv_command():
     """Exports the data based on the current column mapping."""
     mapped_columns = get_mapped_columns()
     export_csv(df, mapped_columns)
 
+
 # Validate Data button
-validate_button = ttk.Button(window, text="Validate Data", command=validate_data_command)
+validate_button = ttk.Button(
+    window, text="Validate Data", command=validate_data_command
+)
 validate_button.pack(pady=10)
 
 # Export CSV button
