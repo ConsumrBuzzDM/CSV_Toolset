@@ -9,8 +9,8 @@ from pathlib import Path
 
 def check_python_version():
     """Check if Python version meets requirements."""
-    if sys.version_info < (3, 8):
-        print("Error: Python 3.8 or higher is required")
+    if sys.version_info < (3, 12):
+        print("Error: Python 3.12 or higher is required")
         sys.exit(1)
 
 def create_virtual_env():
