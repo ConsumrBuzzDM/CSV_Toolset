@@ -1,5 +1,6 @@
 import tkinter as tk
-from tkinter import ttk, scrolledtext
+from tkinter import scrolledtext, ttk
+
 from .base_tool import BaseToolFrame
 from .processors.inspector_processor import InspectorProcessor
 

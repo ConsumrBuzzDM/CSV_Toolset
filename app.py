@@ -1,5 +1,6 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import messagebox, ttk
+
 from csv_toolkit import CSVToolkit
 from tools.preferences_dialog import ToolPreferencesDialog
 

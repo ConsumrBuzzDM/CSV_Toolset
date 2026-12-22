@@ -1,5 +1,6 @@
 import re
-from typing import List, Optional, Callable
+from typing import Callable, List, Optional
+
 import pandas as pd
 
 

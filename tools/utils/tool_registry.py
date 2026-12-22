@@ -1,4 +1,5 @@
-from typing import Dict, Type, List, Optional
+from typing import Dict, List, Optional, Type
+
 from ..base.tool_frame import BaseToolFrame
 
 

@@ -1,7 +1,7 @@
-from typing import Callable, Any, Optional, Type, Union
-import traceback
 import logging
+import traceback
 from functools import wraps
+from typing import Any, Callable, Optional, Type, Union
 
 
 class ErrorHandler:

@@ -1,10 +1,11 @@
 """Preferences versioning and migration utilities."""
 
-from typing import Dict, Any, Optional, List, Tuple
-from enum import Enum
 import logging
-from pathlib import Path
 from datetime import datetime
+from enum import Enum
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
 from .preferences_rollback import PreferencesRollback
 
 logger = logging.getLogger(__name__)

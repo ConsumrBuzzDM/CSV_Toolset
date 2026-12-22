@@ -4,9 +4,10 @@
 import csv
 import sys
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
-from typing import List, Dict, Optional, Tuple
+from tkinter import filedialog, messagebox, ttk
+from typing import Dict, List, Optional, Tuple
+
 import chardet
 
 

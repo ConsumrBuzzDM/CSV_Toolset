@@ -1,11 +1,13 @@
 """Tests for preferences backup and restore system."""
 
-import pytest
 import json
 import time
-from pathlib import Path
 from datetime import datetime
-from typing import Dict, Any
+from pathlib import Path
+from typing import Any, Dict
+
+import pytest
+
 from tools.utils.preferences_backup import PreferencesBackup
 
 

@@ -1,7 +1,8 @@
-import tkinter as tk
-from tkinter import filedialog
 import csv
 import os
+import tkinter as tk
+from tkinter import filedialog
+
 import chardet
 
 

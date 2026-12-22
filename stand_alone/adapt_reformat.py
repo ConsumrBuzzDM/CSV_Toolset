@@ -1,7 +1,7 @@
-import tkinter as tk
-from tkinter import filedialog
 import csv
 import os
+import tkinter as tk
+from tkinter import filedialog
 
 
 def reformat_csv(input_filename, output_filename):

@@ -1,9 +1,11 @@
 """Tests for preferences version control system."""
 
-import pytest
 from datetime import datetime
-from typing import Dict, Any
-from tools.utils.preferences_version import PreferencesVersion, PreferencesMigrator
+from typing import Any, Dict
+
+import pytest
+
+from tools.utils.preferences_version import PreferencesMigrator, PreferencesVersion
 
 
 @pytest.fixture

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Generate API documentation from source code."""
 
+import importlib
+import inspect
 import os
+import pkgutil
 import sys
 from pathlib import Path
-import inspect
-import importlib
-import pkgutil
+
 from docstring_parser import parse
+
 import csv_toolset
 
 

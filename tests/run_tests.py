@@ -1,8 +1,9 @@
-import pytest
-import sys
 import argparse
+import sys
 from pathlib import Path
 from typing import List, Optional
+
+import pytest
 
 
 def parse_args():

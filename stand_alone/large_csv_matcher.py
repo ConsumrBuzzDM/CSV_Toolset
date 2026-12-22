@@ -2,18 +2,19 @@
 """Large CSV Data Matcher - Optimized for matching and appending data between large CSV files."""
 
 import csv
+import io
+import mmap
+import multiprocessing as mp
+import os
 import sys
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
-from pathlib import Path
-from typing import List, Dict, Optional, Tuple, Generator
-import chardet
-import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
-import mmap
-import io
-import os
 from datetime import datetime
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+from typing import Dict, Generator, List, Optional, Tuple
+
+import chardet
 
 
 class ChunkProcessor:

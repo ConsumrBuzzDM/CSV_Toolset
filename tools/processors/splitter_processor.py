@@ -1,6 +1,8 @@
-import pandas as pd
 from pathlib import Path
-from typing import Dict, List, Any
+from typing import Any, Dict, List
+
+import pandas as pd
+
 from ..base.base_processor import BaseProcessor
 
 

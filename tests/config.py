@@ -1,8 +1,9 @@
-from pathlib import Path
-from typing import Dict, Any
-import psutil
 import os
 import sys
+from pathlib import Path
+from typing import Any, Dict
+
+import psutil
 
 
 class TestConfig:

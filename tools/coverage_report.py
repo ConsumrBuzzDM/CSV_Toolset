@@ -1,11 +1,11 @@
 """Test coverage reporting and analysis utilities."""
 
-import sys
 import json
+import logging
+import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Tuple
-import xml.etree.ElementTree as ET
-import logging
 
 logger = logging.getLogger(__name__)
 

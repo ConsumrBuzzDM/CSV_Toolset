@@ -1,9 +1,11 @@
-import pandas as pd
-import numpy as np
-from typing import Dict, Any, List
-from ..base.base_processor import BaseProcessor
-from pathlib import Path
 import json
+from pathlib import Path
+from typing import Any, Dict, List
+
+import numpy as np
+import pandas as pd
+
+from ..base.base_processor import BaseProcessor
 
 
 class ValidatorProcessor(BaseProcessor):

@@ -1,14 +1,15 @@
 import tkinter as tk
-from tkinter import ttk
 from functools import partial
+from tkinter import ttk
+
 from tools.frames import (
-    InspectorFrame,
-    SweeperFrame,
-    PhoneFrame,
-    SampleFrame,
-    ReverserFrame,
     AppenderFrame,
+    InspectorFrame,
+    PhoneFrame,
     ReformatterFrame,
+    ReverserFrame,
+    SampleFrame,
+    SweeperFrame,
 )
 
 

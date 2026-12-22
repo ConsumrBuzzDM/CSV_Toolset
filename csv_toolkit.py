@@ -1,26 +1,27 @@
 import tkinter as tk
+import tkinter.messagebox as messagebox
+from datetime import datetime
+from pathlib import Path
 from tkinter import ttk
-from tools.utils.tool_manager import ToolManager
+
+from tools.frames.appender_frame import AppenderFrame
+from tools.frames.column_manager_frame import ColumnManagerFrame
+from tools.frames.filter_frame import FilterFrame
 
 # Import individual frames if needed
 from tools.frames.inspector_frame import InspectorFrame
-from tools.frames.sweeper_frame import SweeperFrame
-from tools.frames.phone_frame import PhoneFrame
-from tools.frames.sample_frame import SampleFrame
-from tools.frames.reverser_frame import ReverserFrame
-from tools.frames.appender_frame import AppenderFrame
-from pathlib import Path
-from tools.test_runner import TestRunnerTool
-from datetime import datetime
 from tools.frames.merger_frame import MergerFrame
-from tools.frames.splitter_frame import SplitterFrame
-from tools.frames.transformer_frame import TransformerFrame
-from tools.frames.filter_frame import FilterFrame
-from tools.frames.validator_frame import ValidatorFrame
+from tools.frames.phone_frame import PhoneFrame
 from tools.frames.profiler_frame import ProfilerFrame
-from tools.frames.column_manager_frame import ColumnManagerFrame
 from tools.frames.reformatter_frame import ReformatterFrame
-import tkinter.messagebox as messagebox
+from tools.frames.reverser_frame import ReverserFrame
+from tools.frames.sample_frame import SampleFrame
+from tools.frames.splitter_frame import SplitterFrame
+from tools.frames.sweeper_frame import SweeperFrame
+from tools.frames.transformer_frame import TransformerFrame
+from tools.frames.validator_frame import ValidatorFrame
+from tools.test_runner import TestRunnerTool
+from tools.utils.tool_manager import ToolManager
 
 
 class CSVToolkit(tk.Tk):

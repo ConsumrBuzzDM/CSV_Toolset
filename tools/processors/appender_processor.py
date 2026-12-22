@@ -1,5 +1,5 @@
-from .base_processor import BaseProcessor
 from ..utils.data_merger import DataMerger
+from .base_processor import BaseProcessor
 
 
 class AppenderProcessor(BaseProcessor):

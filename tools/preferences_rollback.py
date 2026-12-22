@@ -1,11 +1,12 @@
 """Preferences rollback and recovery utilities."""
 
-from typing import Dict, Any, Optional, List, Tuple
-from pathlib import Path
 import json
-import shutil
 import logging
+import shutil
 from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
 from .preferences_version import PreferencesVersion
 
 logger = logging.getLogger(__name__)

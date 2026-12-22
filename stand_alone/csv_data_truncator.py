@@ -3,14 +3,15 @@ A standalone script for truncating data in CSV files to a specified length.
 Follows SOLID principles and PEP 8 guidelines.
 """
 
-import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
 import csv
-import chardet
 import logging
 import os
-from typing import Optional, Dict, Any, Tuple, List
+import tkinter as tk
 from datetime import datetime
+from tkinter import filedialog, messagebox, ttk
+from typing import Any, Dict, List, Optional, Tuple
+
+import chardet
 
 # Configure logging
 logging.basicConfig(

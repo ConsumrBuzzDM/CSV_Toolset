@@ -1,5 +1,6 @@
-from .base_processor import BaseProcessor
 import pandas as pd
+
+from .base_processor import BaseProcessor
 
 
 class SweeperProcessor(BaseProcessor):

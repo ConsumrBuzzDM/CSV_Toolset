@@ -1,9 +1,10 @@
-import tkinter as tk
-from tkinter import filedialog, ttk, messagebox
-import pandas as pd
-import os
 import glob
+import os
 import random
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+
+import pandas as pd
 
 
 def select_source_folder():

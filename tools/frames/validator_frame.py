@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.validator_processor import ValidatorProcessor
 from ..widgets.config_panel import ConfigPanel

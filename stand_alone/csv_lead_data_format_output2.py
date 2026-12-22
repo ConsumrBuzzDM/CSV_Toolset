@@ -1,11 +1,11 @@
-import tkinter as tk
-from tkinter import ttk, messagebox
-import pandas as pd
-from tkinter import filedialog
-import chardet
 import re
+import tkinter as tk
 import urllib.parse
 from functools import partial
+from tkinter import filedialog, messagebox, ttk
+
+import chardet
+import pandas as pd
 
 
 class LeadDataUtility:

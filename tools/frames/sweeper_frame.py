@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.sweeper_processor import SweeperProcessor
 from ..widgets.config_panel import ConfigPanel

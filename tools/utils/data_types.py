@@ -1,7 +1,8 @@
-from typing import Dict, Any, List, Tuple
-import pandas as pd
-import numpy as np
 import re
+from typing import Any, Dict, List, Tuple
+
+import numpy as np
+import pandas as pd
 
 
 class DataTypeDetector:

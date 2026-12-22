@@ -1,9 +1,11 @@
 import tkinter as tk
 from tkinter import ttk
+
 import pandas as pd
+
+from ..utils.data_types import DataTypeDetector
 from ..widgets.file_selector import FileSelector
 from ..widgets.type_preview_dialog import TypePreviewDialog
-from ..utils.data_types import DataTypeDetector
 
 
 class BaseToolFrame(ttk.Frame):

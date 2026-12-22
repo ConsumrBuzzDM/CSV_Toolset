@@ -1,9 +1,10 @@
 """Preferences validation system with performance monitoring."""
 
 import json
-from pathlib import Path
-from typing import Dict, Any, Optional
 from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, Optional
+
 from .utils.performance_monitor import PerformanceMonitor
 
 

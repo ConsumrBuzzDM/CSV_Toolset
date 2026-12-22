@@ -1,6 +1,6 @@
 """JSON schema for preferences validation."""
 
-from typing import Dict, Any
+from typing import Any, Dict
 
 PREFERENCES_SCHEMA = {
     "type": "object",

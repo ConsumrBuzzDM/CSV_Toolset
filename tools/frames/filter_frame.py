@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.filter_processor import FilterProcessor
 from ..widgets.config_panel import ConfigPanel

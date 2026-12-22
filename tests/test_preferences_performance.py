@@ -1,13 +1,16 @@
 """Tests for preferences system performance."""
 
-import pytest
 import time
-import psutil
 from pathlib import Path
-from typing import Dict, Any
-from .test_performance_base import BasePerformanceTest
+from typing import Any, Dict
+
+import psutil
+import pytest
+
 from tools.preferences_validator import PreferencesValidator
 from tools.utils.performance_monitor import PerformanceMonitor
+
+from .test_performance_base import BasePerformanceTest
 
 
 class TestPreferencesPerformance(BasePerformanceTest):

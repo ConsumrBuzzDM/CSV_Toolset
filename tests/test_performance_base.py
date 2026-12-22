@@ -1,8 +1,10 @@
-import pytest
-import time
-import psutil
 import threading
-from typing import Callable, Any
+import time
+from typing import Any, Callable
+
+import psutil
+import pytest
+
 from .config import TestConfig
 
 

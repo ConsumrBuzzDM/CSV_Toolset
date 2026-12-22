@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-from typing import Dict, Any, Callable
+from typing import Any, Callable, Dict
 
 
 class ConfigPanel(ttk.LabelFrame):

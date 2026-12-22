@@ -1,9 +1,11 @@
 """Tests for preferences validation system."""
 
-import pytest
-from pathlib import Path
 import json
 from datetime import datetime
+from pathlib import Path
+
+import pytest
+
 from tools.preferences_validator import PreferencesValidator
 
 

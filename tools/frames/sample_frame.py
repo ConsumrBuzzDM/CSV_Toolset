@@ -1,10 +1,12 @@
 import tkinter as tk
 from tkinter import ttk
+
+import pandas as pd
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.sample_processor import SampleProcessor
 from ..widgets.config_panel import ConfigPanel
 from ..widgets.file_selector import FileSelector
-import pandas as pd
 
 
 class SampleFrame(BaseToolFrame):

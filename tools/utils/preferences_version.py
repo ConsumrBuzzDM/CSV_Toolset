@@ -1,9 +1,10 @@
 """Preferences version control and migration system."""
 
 import json
-from enum import Enum
-from typing import Dict, Any, List, Tuple, Optional
 from datetime import datetime
+from enum import Enum
+from typing import Any, Dict, List, Optional, Tuple
+
 from .performance_monitor import PerformanceMonitor
 
 

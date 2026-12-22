@@ -1,10 +1,11 @@
-import pandas as pd
 import glob
 import os
 import re
+import shutil
 import tkinter as tk
 from tkinter import filedialog
-import shutil
+
+import pandas as pd
 
 
 def combine_csvs(folder_path, output_folder):

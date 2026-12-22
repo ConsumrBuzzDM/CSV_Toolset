@@ -1,9 +1,10 @@
 import json
 import os
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+
 from .preferences_validator import PreferencesValidator
 
 

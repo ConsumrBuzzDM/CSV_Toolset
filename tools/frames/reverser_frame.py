@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.reverser_processor import ReverserProcessor
 from ..widgets.config_panel import ConfigPanel

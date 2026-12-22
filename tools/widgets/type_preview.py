@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
-from typing import Dict, Callable
+from typing import Callable, Dict
+
 import pandas as pd
 
 

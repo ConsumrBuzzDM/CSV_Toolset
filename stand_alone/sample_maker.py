@@ -1,7 +1,7 @@
 import csv
-import tkinter as tk
-from tkinter import filedialog, simpledialog, messagebox
 import os
+import tkinter as tk
+from tkinter import filedialog, messagebox, simpledialog
 
 
 def create_sample_csv():

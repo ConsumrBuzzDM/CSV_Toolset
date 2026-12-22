@@ -1,7 +1,7 @@
 import tkinter as tk
-from tkinter import ttk, messagebox
 from datetime import datetime
 from pathlib import Path
+from tkinter import messagebox, ttk
 
 try:
     import pytest

@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
-from typing import List, Dict, Optional
+from typing import Dict, List, Optional
 
 
 class ListSelector(ttk.LabelFrame):

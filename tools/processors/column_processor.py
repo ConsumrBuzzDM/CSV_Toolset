@@ -1,6 +1,8 @@
-from typing import Dict, Any, List, Tuple
-import pandas as pd
+from typing import Any, Dict, List, Tuple
+
 import numpy as np
+import pandas as pd
+
 from ..base.base_processor import BaseProcessor
 
 

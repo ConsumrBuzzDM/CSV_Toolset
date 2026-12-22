@@ -1,6 +1,6 @@
 import tkinter as tk
-from tkinter import messagebox, filedialog
-from typing import Optional, List, Tuple
+from tkinter import filedialog, messagebox
+from typing import List, Optional, Tuple
 
 
 class DialogManager:

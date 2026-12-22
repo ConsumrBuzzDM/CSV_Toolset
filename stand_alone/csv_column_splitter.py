@@ -3,15 +3,16 @@ A standalone script for splitting CSV files based on unique values in a selected
 Creates separate files for each unique value, preserving headers.
 """
 
-import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
 import csv
-import chardet
 import logging
 import os
-from typing import Optional, Dict, Set
-from pathlib import Path
+import tkinter as tk
 from collections import defaultdict
+from pathlib import Path
+from tkinter import filedialog, messagebox, ttk
+from typing import Dict, Optional, Set
+
+import chardet
 
 # Configure logging
 logging.basicConfig(

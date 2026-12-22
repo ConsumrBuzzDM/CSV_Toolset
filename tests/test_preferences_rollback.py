@@ -1,10 +1,12 @@
 """Tests for preferences rollback system."""
 
-import pytest
-from pathlib import Path
 import json
 import shutil
 from datetime import datetime
+from pathlib import Path
+
+import pytest
+
 from tools.preferences_rollback import PreferencesRollback
 from tools.preferences_version import PreferencesVersion
 

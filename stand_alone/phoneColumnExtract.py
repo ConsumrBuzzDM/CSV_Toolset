@@ -1,7 +1,8 @@
-import os
-import pandas as pd
-from tkinter import Tk, filedialog, Button, Label
 import csv
+import os
+from tkinter import Button, Label, Tk, filedialog
+
+import pandas as pd
 
 
 def select_file():

@@ -1,10 +1,11 @@
 import csv
 import os
-import chardet
-from collections import defaultdict, Counter
-import tkinter as tk
-from tkinter import filedialog
 import time
+import tkinter as tk
+from collections import Counter, defaultdict
+from tkinter import filedialog
+
+import chardet
 import pandas as pd
 
 

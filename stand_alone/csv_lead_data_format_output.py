@@ -1,9 +1,9 @@
-import tkinter as tk
-from tkinter import ttk
-import pandas as pd
-from tkinter import filedialog
-import chardet
 import re
+import tkinter as tk
+from tkinter import filedialog, ttk
+
+import chardet
+import pandas as pd
 
 # Initialize the main window
 window = tk.Tk()

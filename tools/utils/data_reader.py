@@ -1,6 +1,8 @@
-from typing import Optional, List, Dict, Any, Tuple
-import pandas as pd
+from typing import Any, Dict, List, Optional, Tuple
+
 import chardet
+import pandas as pd
+
 from .config import ToolConfig
 
 

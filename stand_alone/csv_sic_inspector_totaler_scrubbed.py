@@ -1,8 +1,8 @@
+import csv
+import datetime
+import logging
 import os
 import re
-import csv
-import logging
-import datetime
 import tkinter as tk
 from tkinter import filedialog
 

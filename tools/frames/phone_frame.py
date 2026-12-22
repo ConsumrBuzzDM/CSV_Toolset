@@ -1,9 +1,11 @@
 import tkinter as tk
 from tkinter import ttk
+
+import pandas as pd
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.phone_processor import PhoneProcessor
 from ..widgets.config_panel import ConfigPanel
-import pandas as pd
 
 
 class PhoneFrame(BaseToolFrame):

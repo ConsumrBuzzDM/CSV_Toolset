@@ -1,11 +1,13 @@
 import tkinter as tk
+from pathlib import Path
 from tkinter import ttk
+from typing import Any, Dict, List
+
+import pandas as pd
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.splitter_processor import SplitterProcessor
 from ..widgets.config_panel import ConfigPanel
-import pandas as pd
-from pathlib import Path
-from typing import Dict, List, Any
 
 
 class SplitterFrame(BaseToolFrame):

@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
-from typing import Dict, Any
+from typing import Any, Dict
+
 from .settings_manager import SettingsManager
 
 

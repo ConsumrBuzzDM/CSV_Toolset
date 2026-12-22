@@ -1,6 +1,7 @@
 import time
-from typing import Dict, Any, Optional
 from contextlib import contextmanager
+from typing import Any, Dict, Optional
+
 from .metrics_collector import MetricsCollector
 
 

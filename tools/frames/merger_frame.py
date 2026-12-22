@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+
 from ..base.tool_frame import BaseToolFrame
 from ..processors.merger_processor import MergerProcessor
 from ..widgets.config_panel import ConfigPanel
